@@ -8,14 +8,7 @@ module.exports.authUser = async(req) =>{
     if(!token)
     {
        return { error: new Response(JSON.stringify({ message: "Unauthorized" }), { status: 401 }) };
-    }
-
-    const isblacklisted = await blacklistTokenModel.findOne({token: token});
-
-    if(isblacklisted)
-    {
-       return { error: new Response(JSON.stringify({ message: "Unauthorized" }), { status: 401 }) };
-    }     
+    }    
 
     try {
         const decoded = jwt.verify(token,process.env.JWT_SECRET);

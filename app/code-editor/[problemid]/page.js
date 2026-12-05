@@ -1735,7 +1735,7 @@ useEffect(() => {
       <button
         onClick={handleRunClick}
         disabled={isRunning || lobbyOver}
-        className="flex items-center gap-2 rounded-md bg-blue-500 px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex items-center gap-2 rounded-md bg-blue-500 px-2 py-1 md:px-4 md:py-1.5 text-sm font-semibold text-white transition-colors hover:bg-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {runningMode === "run" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
         {runningMode === "run" ? "Running" : "Run"}
@@ -1743,7 +1743,7 @@ useEffect(() => {
       <button
         onClick={handleSubmitClick}
         disabled={isRunning}
-        className="flex items-center gap-2 rounded-md bg-green-500 px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex items-center gap-2 rounded-md bg-green-500 px-2 py-1 md:px-4 md:py-1.5 text-sm font-semibold text-white transition-colors hover:bg-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {runningMode === "submit" ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
         {runningMode === "submit" ? "Submitting" : "Submit"}
@@ -1772,8 +1772,10 @@ useEffect(() => {
         <div className="flex justify-center">{settings.runButtonsIn === "toolbar" && actionButtons}</div>
 
         <div className="flex items-center justify-end gap-2">
-
-          <TimerWidget onNotify={notify} />
+        
+          {!islobby && (
+            <TimerWidget onNotify={notify} />
+          )}
 
           {islobby && lobbyRemaining !== null && (
             <div
@@ -1799,15 +1801,15 @@ useEffect(() => {
               <Link
                 href={`${REGISTER_ROUTE}?redirect=${encodeURIComponent(pathname)}`}
                 aria-label="Open settings"
-                className="rounded-md px-3 py-1.5 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-md px-3 py-1.5 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-white hidden lg:block"
               >
                 Register
               </Link>
-              <p className="text-gray-400">or</p>
+              <p className="text-gray-400 hidden lg:block">or</p>
               <Link
                 href={`${LOGIN_ROUTE}?redirect=${encodeURIComponent(pathname)}`}
                 aria-label="Open settings"
-                className="rounded-md px-3 py-1.5 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-md px-3 py-1.5 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-white hidden lg:block"
               >
                 Login
               </Link>

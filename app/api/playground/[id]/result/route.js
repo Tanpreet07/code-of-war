@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import connectDB from "@/lib/mongoose";
 import Playground from "@/models/playground";
+import Problem from "@/models/problems";
 import { authUser } from "@/app/middlewares/auth.middleware";
 import { completeIfDue } from "@/lib/playground";
 
